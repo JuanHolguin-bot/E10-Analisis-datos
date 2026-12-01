@@ -34,3 +34,34 @@ Equipo E10 · Análisis de Datos Intermedio · Estud-IA (Capa 2)
 - Es público: nada de datos personales, contraseñas, tokens ni llaves.
 - Las credenciales van en un archivo `.env`, que Git ignora (ver `.gitignore`). `.env.example` muestra qué variables hacen falta, sin valores.
 - Cada commit explica en su mensaje qué se decidió y por qué.
+
+## Carga y staging 
+
+## Carga y staging
+| Control | Bruto | Staging | ¿Es lo esperado? |
+|---|---|---|---|
+| Filas | 15.019 | 15.019 | Sí: el staging no quita filas |
+| T1: `valor_comparendo` ya vacíos antes | 0 | — | Sí: ninguna fila llegó vacía en esa columna |
+| T1: `valor_comparendo` con texto que no convirtió | 0 | — | Sí: todos los valores convirtieron bien a número (`FLOAT64`) |
+| T1: `valor_comparendo` válidos después | — | 15.019 | Sí: todas las filas tienen un monto numérico válido |
+| T2: valores distintos en `tipo_comparendo` | 8 | 7 | Sí: se redujo en 1 al pasar `NO REGISTRA` a `NULL` |
+
+
+
+| Columna en el staging | Viene de (bruto) | Regla |
+|---|---|---|
+| `id_fila` | `socrata_id` | Pasa sin cambio (renombrada como identificador de fila) |
+| `socrata_creado` | `socrata_creado` | Pasa sin cambio |
+| `socrata_actualizado` | `socrata_actualizado` | Pasa sin cambio |
+| `socrata_version` | `socrata_version` | Pasa sin cambio |
+| `fecha_comparendo` | `fecha_comparendo` | Pasa sin cambio |
+| `tipo_comparendo` | `tipo_comparendo` | T2: «NO REGISTRA» pasa a `NULL` |
+| `tipo_veh_culo` | `tipo_veh_culo` | Pasa sin cambio |
+| `estado_comparendo` | `estado_comparendo` | Pasa sin cambio |
+| `valor_comparendo` | `valor_comparendo` | T1: texto a decimal (`FLOAT64`); nulo si no convierte |
+| `punto_atenci_n` | `punto_atenci_n` | Pasa sin cambio |
+| `c_digo_infracci_n` | `c_digo_infracci_n` | Pasa sin cambio |
+| `descripci_n_infracci_n` | `descripci_n_infracci_n` | Pasa sin cambio |
+| `archivo_origen` | `archivo_origen` | Pasa sin cambio |
+
+
